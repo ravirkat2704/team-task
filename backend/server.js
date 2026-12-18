@@ -9,7 +9,7 @@ let tasks = [
   { id: 3, title: "Connect backend API", author: "Dev B", done: false },
   { id: 4, title: "git test", author: "Dev B", done: false }
 ];
-let nextId = 4;
+let nextId = Math.max(...tasks.map((task) => task.id), 0) + 1;
 
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
