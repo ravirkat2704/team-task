@@ -7,6 +7,10 @@ const taskAuthorInput = document.getElementById("task-author");
 const taskListEl = document.getElementById("task-list");
 const emptyStateEl = document.getElementById("empty-state");
 const refreshBtn = document.getElementById("refresh-btn");
+const statTotalEl = document.getElementById("stat-total");
+const statDoneEl = document.getElementById("stat-done");
+const statPendingEl = document.getElementById("stat-pending");
+const startTaskBtn = document.getElementById("start-task-btn");
 
 async function checkHealth() {
   try {
@@ -34,6 +38,11 @@ async function loadTasks() {
 function renderTasks(tasks) {
   taskListEl.innerHTML = "";
   emptyStateEl.hidden = tasks.length > 0;
+
+  const doneCount = tasks.filter((t) => t.done).length;
+  statTotalEl.textContent = tasks.length;
+  statDoneEl.textContent = doneCount;
+  statPendingEl.textContent = tasks.length - doneCount;
 
   for (const task of tasks) {
     const li = document.createElement("li");
@@ -102,6 +111,12 @@ refreshBtn.addEventListener("click", () => {
   checkHealth();
   loadTasks();
 });
+
+if (startTaskBtn) {
+  startTaskBtn.addEventListener("click", () => {
+    setTimeout(() => taskTitleInput.focus(), 150);
+  });
+}
 
 checkHealth();
 loadTasks();
