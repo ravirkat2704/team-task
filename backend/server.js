@@ -6,7 +6,8 @@ const PORT = process.env.PORT || 5000;
 let tasks = [
   { id: 1, title: "Set up GitHub repository", author: "Dev A", done: true },
   { id: 2, title: "Build frontend UI", author: "Dev A", done: false },
-  { id: 3, title: "Connect backend API", author: "Dev B", done: false }
+  { id: 3, title: "Connect backend API", author: "Dev B", done: false },
+  { id: 4, title: "git test", author: "Dev B", done: false }
 ];
 let nextId = 4;
 
