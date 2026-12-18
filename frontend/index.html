@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Task Board — Full-Stack Git Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Team Task Board</h1>
+        <p class="subtitle">Full-stack starter for practicing corporate Git workflows</p>
+      </div>
+      <span id="api-status" class="badge badge-checking">Checking API...</span>
+    </header>
+
+    <section class="card">
+      <form id="task-form" class="task-form">
+        <input
+          type="text"
+          id="task-title"
+          placeholder="What are you working on?"
+          required
+        />
+        <input
+          type="text"
+          id="task-author"
+          placeholder="Your name (e.g., Dev A)"
+        />
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Tasks</h2>
+        <button id="refresh-btn" type="button" class="secondary-btn">Refresh</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>No tasks yet. Add one above!</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

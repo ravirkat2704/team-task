@@ -1,0 +1,10 @@
+{
+  "name": "team-tasks-backend",
+  "version": "1.0.0",
+  "description": "Simple REST API backend for practicing corporate Git workflows",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
