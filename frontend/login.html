@@ -66,7 +66,9 @@
         alert("You successfully logged in!");
       } catch (error) {
         loginMessage.hidden = false;
-        loginMessage.textContent = error.message || "Unable to connect to the login service.";
+        loginMessage.textContent = error instanceof TypeError
+          ? "Cannot connect to the login server. Start it with `cd backend` and `npm start`, then try again."
+          : error.message || "Unable to connect to the login service.";
       }
     });
   </script>
