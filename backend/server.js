@@ -56,6 +56,28 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { status: "ok", timestamp: new Date().toISOString() });
   }
 
+  if (url.pathname === "/api/login" && req.method === "POST") {
+    try {
+      const { email, password } = await readBody(req);
+      if (!email || !email.trim()) {
+        return sendJson(res, 400, { error: "Email is required" });
+      }
+      if (!password) {
+        return sendJson(res, 400, { error: "Password is required" });
+      }
+
+      return sendJson(res, 200, {
+        authenticated: true,
+        user: {
+          email: email.trim(),
+          name: email.trim().split("@")[0] || "Team Member"
+        }
+      });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
   if (url.pathname === "/api/tasks" && req.method === "GET") {
     return sendJson(res, 200, tasks);
   }
